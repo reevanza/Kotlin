@@ -1,0 +1,181 @@
+package com.example.appbelajar.ui.screens
+
+import com.example.appbelajar.R
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import com.example.appbelajar.core.AppRoutes
+
+
+@Composable
+fun Login(navController: NavController) {
+    val gray = Color(0xFF555555)
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
+    Scaffold { paddingValue ->
+        Box(
+            modifier = Modifier
+                .padding(paddingValue)
+                .padding(24.dp),
+        ) {
+            Column(
+                verticalArrangement = Arrangement.spacedBy(space = 24.dp, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.Start,
+                modifier = Modifier
+                    .fillMaxSize()
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth(),
+                ) {
+                    Text(
+                        text = "Login",
+                        style = TextStyle(
+                            fontSize = 24.sp,
+                            fontWeight = FontWeight(600),
+                        )
+                    )
+                    Text(
+                        modifier = Modifier
+                            .padding(top = 8.dp),
+                        text = "Welcome back! Login to Continue.",
+                    )
+                }
+
+                Column(
+                ) {
+                    Text(
+                        text = "Email Address"
+                    )
+                    OutlinedTextField(
+                        value = email,
+                        onValueChange = { email = it },
+                        placeholder = { Text("Enter your email address") },
+                        modifier = Modifier
+                            .fillMaxWidth(),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = gray,
+                            unfocusedBorderColor = gray,
+                            cursorColor = gray
+                        ),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email)
+                    )
+
+                    Spacer(modifier = Modifier
+                        .height(16.dp))
+                    Text(
+                        text = "Password"
+                    )
+
+                    OutlinedTextField(
+                        value = password,
+                        onValueChange = { password = it },
+                        placeholder = { Text("Password") },
+                        visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),
+                        trailingIcon = {
+                            val image = if (passwordVisible)
+                                R.drawable.rounded_visibility_24
+                            else
+                                R.drawable.rounded_visibility_off_24
+
+                            val description = if (passwordVisible) "Hide password" else "Show password"
+
+                            IconButton(onClick = { passwordVisible = !passwordVisible }) {
+                                Icon(
+                                    painter = painterResource(id = image),
+                                    contentDescription = description
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+
+                    )
+                    Spacer(modifier = Modifier
+                        .height(24.dp))
+                    Button(
+                        onClick = {
+                            navController.navigate(AppRoutes.HomeScreen.routes)
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF2B7FFF)),
+                        shape = RoundedCornerShape(8.dp),
+                        modifier = Modifier
+                            .height(48.dp)
+                            .fillMaxWidth()
+                    ) {
+                        Text("Login")
+                    }
+
+                    Spacer(modifier = Modifier
+                        .height(16.dp)
+                    )
+                    Row(
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                    ){
+                       Text(
+                           text = "Don't have an account?"
+                       )
+                        Spacer(modifier = Modifier
+                            .width(4.dp)
+                        )
+                        Text(
+                            text = "Register Now!",
+                            style = TextStyle(
+                                fontWeight = FontWeight(600)
+                            ),
+                            modifier = Modifier
+                                .clickable(onClick = { navController.navigate(AppRoutes.Register.routes) })
+                        )
+                    }
+                }
+            }
+
+        }
+    }
+}
+
+@Preview
+@Composable
+fun LoginPreview() {
+    Login(navController = rememberNavController())
+}
